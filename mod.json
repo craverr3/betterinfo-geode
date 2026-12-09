@@ -41,6 +41,12 @@
             "type": "bool",
             "default": false
         },
+        "show-button": {
+            "name": "Show BI button",
+            "description": "Shows the BetterInfo button on the right side of the Creator menu. Turning this off hides the button, which is the way into BetterInfo's own menu.",
+            "type": "bool",
+            "default": true
+        },
         "alt-button": {
             "name": "Alternative button texture",
             "description": "BI :)",

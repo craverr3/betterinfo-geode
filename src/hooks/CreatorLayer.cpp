@@ -65,24 +65,26 @@ class BI_DLL $modify(BICreatorLayer, CreatorLayer) {
         if(!CreatorLayer::init()) return false;
 
         //betterinfo btn
-        auto winSize = CCDirector::sharedDirector()->getWinSize();
-        auto menu = CCMenu::create();
-        menu->setPositionX(winSize.width - 22);
-        menu->setID("center-right-menu"_spr);
+        if(Mod::get()->getSettingValue<bool>("show-button")) {
+            auto winSize = CCDirector::sharedDirector()->getWinSize();
+            auto menu = CCMenu::create();
+            menu->setPositionX(winSize.width - 22);
+            menu->setID("center-right-menu"_spr);
 
-        auto buttonSprite = BetterInfo::createBISprite(Mod::get()->getSettingValue<bool>("alt-button") ? "BI_altBtn_001.png" : "BI_mainButton_001.png");
-        buttonSprite->setScale(.9f);
-        auto buttonButton = CCMenuItemSpriteExtra::create(
-            buttonSprite,
-            this,
-            menu_selector(BICreatorLayer::onCustomCreatorLayer)
-        );
-        buttonButton->setSizeMult(1.2f);
-        //buttonButton->setPosition({door->getPositionX() - 1,0});
-        menu->addChild(buttonButton);
-        buttonButton->setID("main-button"_spr);
+            auto buttonSprite = BetterInfo::createBISprite(Mod::get()->getSettingValue<bool>("alt-button") ? "BI_altBtn_001.png" : "BI_mainButton_001.png");
+            buttonSprite->setScale(.9f);
+            auto buttonButton = CCMenuItemSpriteExtra::create(
+                buttonSprite,
+                this,
+                menu_selector(BICreatorLayer::onCustomCreatorLayer)
+            );
+            buttonButton->setSizeMult(1.2f);
+            //buttonButton->setPosition({door->getPositionX() - 1,0});
+            menu->addChild(buttonButton);
+            buttonButton->setID("main-button"_spr);
 
-        this->addChild(menu);
+            this->addChild(menu);
+        }
 
         if(auto updatePopup = BetterInfo::createUpdateDialog()) {
             updatePopup->m_scene = this;
